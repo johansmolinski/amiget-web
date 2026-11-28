@@ -33,8 +33,10 @@ the libraries it needs. It knows what your machine has, so you get the
 build made for it.</p>
 <br clear="all">
 <p class="note"><strong>Status:</strong> early development. The
-package format and the repository are being specified and built now.
-There is nothing to download yet.</p>
+package format and the repository are specified, and a first version
+of amiget passes its tests on a PC and under 68k emulation. It has not
+been tried on a real Amiga yet, and there is nothing to download yet.</p>
+<p>Amiget is free software under the GNU GPL, version 3 or later.</p>
 </div>
 
 <h2>A session in the Shell</h2>
@@ -62,7 +64,7 @@ original archive by its address and SHA-256 checksum and says how to
 install it. The files you get are the files the author released.</dd>
 
 <dt><strong>Knows your Amiga</strong></dt>
-<dd>CPU, FPU, MMU, chipset and OS version are checked before anything
+<dd>CPU, FPU, chipset, memory and OS version are checked before anything
 is installed. CPUs are not a ladder: a 68060 lacks instructions a 68040
 has, an EC030 has no MMU. Packages say which features they need, and
 the right variant (68000, 020, 060, FPU ...) is chosen for you.</dd>
@@ -72,9 +74,10 @@ the right variant (68000, 020, 060, FPU ...) is chosen for you.</dd>
 else is bound to it by SHA-256. Sequence numbers keep an old catalogue
 from being passed off as new, even on an Amiga without a battery clock.</dd>
 
-<dt><strong>Fast on a small machine</strong></dt>
-<dd>The catalogue is a compact binary file, read and searched in place
-with little memory, so it works from a floppy or a slow IDE drive.</dd>
+<dt><strong>Made for a small machine</strong></dt>
+<dd>The catalogue is a compact binary file, read and searched in place.
+A search needs a few kilobytes of memory, however many packages the
+catalogue holds.</dd>
 
 <dt><strong>WHDLoad games</strong></dt>
 <dd>Search the games catalogue without having any game on disk.
@@ -85,7 +88,7 @@ high scores are never removed with a package.</dd>
 <dt><strong>Amiga versions, the Amiga way</strong></dt>
 <dd><code>1.0-beta2</code> comes before <code>1.0</code>,
 <code>1.0a</code> after it, and <code>40.68</code> is newer than
-<code>40.9</code>, just as <code>Version</code> reads them.</dd>
+<code>40.9</code>, as the <code>Version</code> command reads it.</dd>
 </dl>
 
 <h2>Also here</h2>
