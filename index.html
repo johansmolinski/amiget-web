@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Amiget, a package manager for classic AmigaOS, and the home of Velox, a web browser written in 68k assembly.">
+<title>Amiget - a package manager for AmigaOS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="img/amiget.png">
+</head>
+<body>
+<div class="screen">
+
+<p class="screenbar"><strong>Amiget Workbench</strong> <span class="mem">Software for classic AmigaOS</span></p>
+
+<ul class="drawers">
+<li class="here"><a href="index.html"><img src="img/amiget.png" width="48" height="49" alt=""> <span>Amiget</span></a></li>
+<li><a href="velox.html"><img src="img/velox-desk.png" width="48" height="49" alt=""> <span>Velox</span></a></li>
+</ul>
+
+<hr class="plain">
+
+<div class="window">
+<h1 class="titlebar">Amiget</h1>
+<div class="content">
+
+<div class="lead">
+<p><img src="img/amiget.png" width="48" height="49" alt="">
+<strong>Amiget is a package manager for classic AmigaOS.</strong>
+It finds software, fetches it from where it has always lived (Aminet,
+whdload.de, the author's own site) and installs it on your Amiga, with
+the libraries it needs. It knows what your machine has, so you get the
+build made for it.</p>
+<br clear="all">
+<p class="note"><strong>Status:</strong> early development. The
+package format and the repository are being specified and built now.
+There is nothing to download yet.</p>
+</div>
+
+<h2>A session in the Shell</h2>
+
+<p>How it is meant to look. The commands may still change.</p>
+
+<div class="shell">
+<p class="titlebar">AmigaShell</p>
+<pre><b>1.Work:&gt;</b> amiget update
+<i>; fetch the catalogue, check its signature</i>
+<b>1.Work:&gt;</b> amiget search mui
+<b>1.Work:&gt;</b> amiget install mui
+<b>1.Work:&gt;</b> amiget install game:turrican2
+<i>; WHDLoad, Kickstarts, games: is anything missing?</i>
+<b>1.Work:&gt;</b> amiget doctor whdload
+</pre>
+</div>
+
+<h2>What it does</h2>
+
+<dl class="features">
+<dt><strong>Installs from the source</strong></dt>
+<dd>A package is a recipe, not a repackaged archive. It points to the
+original archive by its address and SHA-256 checksum and says how to
+install it. The files you get are the files the author released.</dd>
+
+<dt><strong>Knows your Amiga</strong></dt>
+<dd>CPU, FPU, MMU, chipset and OS version are checked before anything
+is installed. CPUs are not a ladder: a 68060 lacks instructions a 68040
+has, an EC030 has no MMU. Packages say which features they need, and
+the right variant (68000, 020, 060, FPU ...) is chosen for you.</dd>
+
+<dt><strong>Signed repositories</strong></dt>
+<dd>Each update of a repository has one Ed25519 signature; everything
+else is bound to it by SHA-256. Sequence numbers keep an old catalogue
+from being passed off as new, even on an Amiga without a battery clock.</dd>
+
+<dt><strong>Fast on a small machine</strong></dt>
+<dd>The catalogue is a compact binary file, read and searched in place
+with little memory, so it works from a floppy or a slow IDE drive.</dd>
+
+<dt><strong>WHDLoad games</strong></dt>
+<dd>Search the games catalogue without having any game on disk.
+Amiget never ships commercial game data or Kickstart ROMs: you bring
+your own, and it finds the right install for them. Saved games and
+high scores are never removed with a package.</dd>
+
+<dt><strong>Amiga versions, the Amiga way</strong></dt>
+<dd><code>1.0-beta2</code> comes before <code>1.0</code>,
+<code>1.0a</code> after it, and <code>40.68</code> is newer than
+<code>40.9</code>, just as <code>Version</code> reads them.</dd>
+</dl>
+
+<h2>Also here</h2>
+
+<p><a href="velox.html"><img src="img/get-velox.png" width="88" height="31" alt="Get Velox now!" class="badge"></a>
+<strong><a href="velox.html">Velox</a></strong> is a small, fast web
+browser for AmigaOS 3.x, written entirely in 68k assembly. It does
+https, CSS, tabs and PNG, JPEG, GIF, WebP and SVG pictures on a
+68020. This site is made to look right in it.</p>
+
+<br clear="all">
+</div>
+</div>
+
+<hr class="plain">
+
+<div class="footer">
+<p>No JavaScript. Best viewed at 640&times;400 in
+<a href="velox.html">Velox</a>, or in any browser.</p>
+</div>
+
+</div>
+</body>
+</html>

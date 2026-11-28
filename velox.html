@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Velox, a small, fast web browser for classic AmigaOS 3.x, written entirely in 68k assembly.">
+<title>Velox - a web browser for AmigaOS in 68k assembly</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="img/velox.png">
+</head>
+<body>
+<div class="screen">
+
+<p class="screenbar"><strong>Amiget Workbench</strong> <span class="mem">Software for classic AmigaOS</span></p>
+
+<ul class="drawers">
+<li><a href="index.html"><img src="img/amiget.png" width="48" height="49" alt=""> <span>Amiget</span></a></li>
+<li class="here"><a href="velox.html"><img src="img/velox-desk.png" width="48" height="49" alt=""> <span>Velox</span></a></li>
+</ul>
+
+<hr class="plain">
+
+<div class="window">
+<h1 class="titlebar">Velox</h1>
+<div class="content">
+
+<div class="lead">
+<p><img src="img/velox.png" width="48" height="41" alt="">
+<strong>Velox is a small, fast web browser for classic AmigaOS 3.x,
+written entirely in 68k assembly.</strong> It stays responsive while
+pages load: the page scrolls, and links, gadgets and menus work at
+once.</p>
+<br clear="all">
+<p>Version 0.1.4 (27.11.2026). Free software under the
+GNU GPL version 3.</p>
+<p><a class="button" href="http://aminet.net/package/comm/www/velox">Aminet: comm/www/velox</a>
+<a class="button" href="https://github.com/johansmolinski/velox">Source on GitHub</a></p>
+</div>
+
+<h2>What you need</h2>
+
+<ul>
+<li>AmigaOS 3.1 or newer, a 68020 or better</li>
+<li>Fast RAM: a few MB without https; with AmiSSL, 8 MB or more</li>
+<li>A TCP/IP stack with bsdsocket.library (Roadshow, AmiTCP, Miami)</li>
+<li>For https: AmiSSL 6, or <code>velox-proxy.py</code> running on a
+modern machine on your network</li>
+</ul>
+
+<p>Nothing more for pictures: Velox decodes them itself.</p>
+
+<h2>What it does</h2>
+
+<dl class="features">
+<dt><strong>Today's web, on a 68020</strong></dt>
+<dd>A tolerant HTML5-style parser; UTF-8, Latin-1 and Windows-1252
+pages. A real CSS subset: selectors with specificity, colours, fonts,
+borders, floats, flexbox, grid, CSS tables, <code>::before</code> and
+<code>::after</code>, media queries.</dd>
+
+<dt><strong>Pictures, decoded by Velox</strong></dt>
+<dd>JPEG (also progressive), PNG with transparency, GIF (animated too),
+WebP and SVG, dithered to your screen's colours. Other formats through
+the system's datatypes.</dd>
+
+<dt><strong>http and https</strong></dt>
+<dd>AmiSSL with certificate checks, or a proxy. Keep-alive connections,
+redirects, cookies, password protected pages, downloads.</dd>
+
+<dt><strong>Tabs and frames</strong></dt>
+<dd>Tabs that load on their own, each with its page's icon. Framesets
+side by side, each frame scrolling on its own.</dd>
+
+<dt><strong>Forms</strong></dt>
+<dd>Text fields, text areas, checkboxes, radio buttons, selects and
+file uploads; GET and POST.</dd>
+
+<dt><strong>The rest</strong></dt>
+<dd>History, bookmarks, a disk cache, address completion, find in page,
+copy to the clipboard, <code>&lt;marquee&gt;</code> and
+<code>&lt;blink&gt;</code>, image maps, and an ARexx port.</dd>
+</dl>
+
+<h2>Starting</h2>
+
+<p>Double-click the icon on Workbench, or from the Shell:</p>
+
+<div class="shell">
+<p class="titlebar">AmigaShell</p>
+<pre><b>1.Work:&gt;</b> Velox http://aminet.net/
+<i>; https without AmiSSL: through the proxy</i>
+<b>1.Work:&gt;</b> Velox PROXY=192.168.1.10:8888
+</pre>
+</div>
+
+<p>Settings are tool types in the icon or environment variables, such as
+<code>SetEnv SAVE Velox/Home http://frogfind.com/</code>.
+<code>Velox.guide</code> beside the program has everything.</p>
+
+<h2>Keys</h2>
+
+<p>Everything can be done from the keyboard. The Amiga key works in
+place of Ctrl for the menu commands.</p>
+
+<table>
+<tr><th scope="col">Key</th><th scope="col">Action</th></tr>
+<tr><td><kbd>Ctrl-L</kbd></td><td>the address field</td></tr>
+<tr><td><kbd>Tab</kbd> / <kbd>Shift-Tab</kbd></td><td>next / previous link or form field</td></tr>
+<tr><td><kbd>Space</kbd></td><td>page down</td></tr>
+<tr><td><kbd>Backspace</kbd> / <kbd>Ctrl-F</kbd></td><td>back / forward</td></tr>
+<tr><td><kbd>/</kbd></td><td>find in the page</td></tr>
+<tr><td><kbd>Amiga-T</kbd> / <kbd>Amiga-W</kbd></td><td>new tab / close tab</td></tr>
+<tr><td><kbd>Ctrl-D</kbd> / <kbd>Ctrl-K</kbd></td><td>add a bookmark / show the bookmarks</td></tr>
+<tr><td><kbd>Amiga-U</kbd></td><td>view the page source</td></tr>
+</table>
+
+<h2>ARexx</h2>
+
+<p>The port is <code>VELOX</code>: <code>OPEN</code>,
+<code>NEWTAB</code>, <code>BACK</code>, <code>RELOAD</code>,
+<code>GETURL</code>, <code>GETTITLE</code> and more, and
+<code>GETFIELDS</code>, <code>SETFIELD</code> and <code>SUBMIT</code>
+for password managers. Scripts in <code>PROGDIR:Rexx</code> make a
+Rexx menu.</p>
+
+<h2>License</h2>
+
+<p>Copyright &copy; 2026 Johan Smolinski. Velox is free software: you
+can redistribute it and/or modify it under the terms of the GNU General
+Public License version 3, as published by the Free Software Foundation.
+It comes with no warranty.</p>
+
+</div>
+</div>
+
+<hr class="plain">
+
+<div class="footer">
+<p>No JavaScript. Best viewed at 640&times;400 in Velox, or in any
+browser. <a href="index.html">Back to Amiget</a></p>
+</div>
+
+</div>
+</body>
+</html>
