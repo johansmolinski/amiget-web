@@ -264,6 +264,22 @@ td kbd { background: #aa907c; }
 
 /* --- Footer ---------------------------------------------------------- */
 
+/* --- A system requester (the 404 page) -------------------------------- */
+
+.requester {
+  max-width: 420px;
+  margin: 24px auto 16px auto;
+}
+.request {
+  margin: 0 0 6px 0;
+  text-align: center;
+}
+.gadgets {
+  margin: 14px 0 0 0;
+  text-align: center;
+}
+.gadgets .button { margin: 0 12px; }
+
 .footer {
   margin: 0 6px;
   padding: 3px 8px;
