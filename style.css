@@ -142,14 +142,12 @@ a:hover, a:focus {
 a img { border: 0; }
 
 h2 {
-  margin: 16px 0 8px 0;
-  padding: 1px 6px;
+  margin: 18px 0 8px 0;
+  padding: 2px 6px;
   background: #afafaf;
   color: #000000;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: bold;
-  border: 2px solid #000000;
-  border-color: #ffffff #7b7b7b #7b7b7b #ffffff;
 }
 h3 {
   margin: 12px 0 4px 0;
@@ -263,47 +261,53 @@ td kbd { background: #aa907c; }
 }
 
 /* --- Download button ---------------------------------------------------
- * One for each program: a raised Workbench gadget with the disk icon in a
- * recessed well, the name on the first line and the file on the second.
- *   <a class="download" href="download/X.lha"><img src="img/download.png"
- *    width="32" height="32" alt="" align="left" hspace="4"><strong>Download
- *    X</strong><br><span>0.1, LhA, 100&nbsp;KB</span></a><br clear="left"
- *    class="plain">
- * Without CSS it is a plain link with the icon beside it. */
+ * One for each program, centred: a raised Workbench gadget with the disk
+ * icon down its left side, the name on the first line and the file on
+ * the second, and a plain link to the source below.
+ *   <p class="downloads" align="center"><a class="download"
+ *    href="download/X.lha"><img src="img/download.png" width="48"
+ *    height="48" alt="" align="middle" hspace="4"><strong>Download
+ *    X</strong><br><span>0.1, LhA, 100&nbsp;KB</span></a><br>
+ *   <a class="source" href="...">Source on GitHub</a></p>
+ * Without CSS it is a centred link with the icon beside it. */
 
+.downloads {
+  margin: 10px 0 12px 0;
+  text-align: center;
+}
 a.download {
   display: inline-block;
-  min-width: 21.5em;
-  margin: 2px 8px 8px 0;
-  padding: 3px 14px 3px 3px;
+  margin: 0 0 6px 0;
+  padding: 0 18px 0 4px;
   background: #afafaf;
   color: #000000;
+  text-align: left;
   text-decoration: none;
-  vertical-align: middle;
   border: 2px solid #000000;
   border-color: #ffffff #000000 #000000 #ffffff;
 }
 a.download img {
   float: left;
-  margin: 0 10px 0 0;
-  padding: 2px;
-  background: #959595;
-  border: 2px solid #000000;
-  border-color: #000000 #ffffff #ffffff #000000;
+  margin: 0 12px 0 0;
 }
 a.download strong,
-a.download span { display: block; margin-left: 50px; white-space: nowrap; }
+a.download span {
+  display: block;
+  margin-left: 60px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+a.download strong { font-size: 17px; }
+a.download span { font-size: 15px; }
 a.download br { display: none; }
 a.download:hover, a.download:focus {
-  background: #3b67a2;
-  color: #ffffff;
+  background: #ffffff;
+  color: #000000;
 }
 a.download:active {
+  background: #959595;
   border-color: #000000 #ffffff #ffffff #000000;
 }
-.downloads { margin: 6px 0 4px 0; }
-.downloads .button { vertical-align: middle; margin-bottom: 8px; }
-.downloads br.plain { display: none; }  /* only without CSS */
 
 /* --- Footer ---------------------------------------------------------- */
 
