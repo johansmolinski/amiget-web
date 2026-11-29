@@ -262,6 +262,49 @@ td kbd { background: #aa907c; }
   border-color: #000000 #ffffff #ffffff #000000;
 }
 
+/* --- Download button ---------------------------------------------------
+ * One for each program: a raised Workbench gadget with the disk icon in a
+ * recessed well, the name on the first line and the file on the second.
+ *   <a class="download" href="download/X.lha"><img src="img/download.png"
+ *    width="32" height="32" alt="" align="left" hspace="4"><strong>Download
+ *    X</strong><br><span>0.1, LhA, 100&nbsp;KB</span></a><br clear="left"
+ *    class="plain">
+ * Without CSS it is a plain link with the icon beside it. */
+
+a.download {
+  display: inline-block;
+  min-width: 21.5em;
+  margin: 2px 8px 8px 0;
+  padding: 3px 14px 3px 3px;
+  background: #afafaf;
+  color: #000000;
+  text-decoration: none;
+  vertical-align: middle;
+  border: 2px solid #000000;
+  border-color: #ffffff #000000 #000000 #ffffff;
+}
+a.download img {
+  float: left;
+  margin: 0 10px 0 0;
+  padding: 2px;
+  background: #959595;
+  border: 2px solid #000000;
+  border-color: #000000 #ffffff #ffffff #000000;
+}
+a.download strong,
+a.download span { display: block; margin-left: 50px; white-space: nowrap; }
+a.download br { display: none; }
+a.download:hover, a.download:focus {
+  background: #3b67a2;
+  color: #ffffff;
+}
+a.download:active {
+  border-color: #000000 #ffffff #ffffff #000000;
+}
+.downloads { margin: 6px 0 4px 0; }
+.downloads .button { vertical-align: middle; margin-bottom: 8px; }
+.downloads br.plain { display: none; }  /* only without CSS */
+
 /* --- Footer ---------------------------------------------------------- */
 
 /* --- A system requester (the 404 page) -------------------------------- */
